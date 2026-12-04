@@ -85,125 +85,113 @@ defineModule("DataSeeder", ["DatabaseService"], function(global, requireModule, 
             email: "la.mendoza.1618@gmail.com",
             logo: defaultLogoBase64
         },
-        products: [
-            { title: "Licencia Sistema POS (Paquete Base)", price: 14000, category: "Software", description: "Sistema de Punto de Venta (Inventario, Proveedores, 5 perfiles). Modo offline con sincronización en la nube y respaldos diarios. Incluye instalación (3 PCs), lector de barras e impresora. 6 meses de soporte." },
-            { title: "Módulo POS Móvil (Add-on)", price: 3500, category: "Software", description: "Aplicación móvil complementaria para gestión de inventario y ventas en piso, sincronizada en tiempo real." },
-            { title: "Software de Gestión Hotelera (Suite)", price: 35000, category: "Software", description: "Panel administrativo completo (habitaciones, tarifas, reservas), landing page y notificaciones en tiempo real." },
-            
+products: [
+            // --- Software & Licenses ---
+            { title: "Licencia Sistema POS (Emprendedor - 1 Caja)", price: 11500, category: "Software", description: "Versión compacta para 1 estación/PC y hasta 3 perfiles. Incluye inventario, ventas, modo offline con sincronización y respaldos diarios. Ideal para iniciar (hardware opcional)." },
+            { title: "Licencia Sistema POS (Paquete Base)", price: 16800, category: "Software", description: "Sistema de Punto de Venta (Inventario, Proveedores, 5 perfiles). Modo offline con sincronización en la nube y respaldos diarios. Incluye instalación (3 PCs), lector de barras e impresora. 6 meses de soporte." },
+            { title: "Módulo POS Móvil (Add-on)", price: 4500, category: "Software", description: "Aplicación móvil complementaria para gestión de inventario y ventas en piso, sincronizada en tiempo real." },
+            { title: "Extensión POS: +2 Estaciones / Cajas Adicionales", price: 3900, category: "Software", description: "Ampliación de capacidad para conectar hasta 2 equipos adicionales con sincronización local/nube y perfiles extra." },
+            { title: "Software de Gestión Hotelera (Suite)", price: 42000, category: "Software", description: "Panel administrativo completo (habitaciones, tarifas, reservas), landing page y notificaciones en tiempo real." },
+            { title: "Módulo de Reservas Directas Web (Sin Comisiones)", price: 15000, category: "Software", description: "Sistema de reservaciones en línea conectado a tu sitio web para recibir solicitudes/reservas directas y reducir dependencia de OTAs." },
+
             // --- Digital Menus (Recurring Product) ---
-            { title: "Suscripción Menú Digital QR (Anual)", price: 1800, category: "Software", description: "Plataforma en la nube para menú autoadministrable. Generación de código QR y alojamiento web garantizado por 12 meses." },
+            { title: "Suscripción Menú Digital QR (Semestral)", price: 1400, category: "Software", description: "Alojamiento y administración de menú digital con código QR por 6 meses. Ideal para negocios de temporada." },
+            { title: "Suscripción Menú Digital QR (Anual)", price: 2400, category: "Software", description: "Plataforma en la nube para menú autoadministrable. Generación de código QR y alojamiento web garantizado por 12 meses." },
 
             // --- Hosting Services ---
-            { title: "Hosting Premium + Dominio (1 Año)", price: 1500, category: "Infraestructura", description: "100GB SSD, ancho de banda ilimitado, SSL gratuito, cuentas de correo y dominio .com/.mx. Ideal para Landing Pages." },
-            { title: "Hosting Empresarial NVMe (1 Año)", price: 2500, category: "Infraestructura", description: "200GB NVMe, rendimiento x5, respaldos diarios automáticos y CDN. Excelente para aplicaciones web y tiendas." },
-            { title: "Cloud Hosting Dedicado (1 Año)", price: 4800, category: "Infraestructura", description: "Recursos dedicados (IP dedicada, 3GB RAM, 2 Cores). Optimizado para aplicaciones Laravel/MySQL de alto tráfico." },
-            { title: "Póliza de Soporte y Nube (Anual)", price: 2500, category: "Mantenimiento", description: "Renovación de servidor, respaldos automáticos y soporte técnico extendido para sistemas previamente instalados." }
+            { title: "Dominio Adicional (.com / .com.mx - 1 Año)", price: 550, category: "Infraestructura", description: "Registro o renovación anual de dominio web con configuración inicial de DNS y certificado SSL." },
+            { title: "Hosting Premium + Dominio (1 Año)", price: 1850, category: "Infraestructura", description: "100GB SSD, ancho de banda ilimitado, SSL gratuito, cuentas de correo y dominio .com/.mx. Ideal para Landing Pages." },
+            { title: "Hosting Empresarial NVMe (1 Año)", price: 3000, category: "Infraestructura", description: "200GB NVMe, rendimiento x5, respaldos diarios automáticos y CDN. Excelente para aplicaciones web y tiendas." },
+            { title: "Cloud Hosting Dedicado (1 Año)", price: 5800, category: "Infraestructura", description: "Recursos dedicados (IP dedicada, 3GB RAM, 2 Cores). Optimizado para aplicaciones Laravel/MySQL de alto tráfico." },
+
+            // --- Maintenance & Support ---
+            { title: "Bolsa de 5 Horas de Soporte / Ajustes", price: 2250, category: "Mantenimiento", description: "Crédito de 5 horas para cambios de contenido, actualizaciones menores, capacitación o soporte técnico bajo demanda." },
+            { title: "Póliza de Soporte y Nube (Anual)", price: 3200, category: "Mantenimiento", description: "Renovación de servidor, respaldos automáticos y soporte técnico extendido para sistemas previamente instalados." }
         ],
         services: [
+            // --- Videovigilancia y Cámaras de Seguridad (Mano de Obra y Configuración) ---
+            { 
+                title: "Instalación y Configuración Cámara Adicional / Punto CCTV", 
+                price: 850, 
+                category: "Redes y Seguridad", 
+                description: "Mano de obra por punto adicional (analógico o IP). Incluye montaje físico, tendido de cable (hasta 20m), ponchado de conectores/transceptores, enlace al grabador y ajuste de ángulo. (Equipo y material excedente no incluidos)." 
+            },
+            { 
+                title: "Instalación Sistema CCTV Analógico / TurboHD (Hasta 4 Cámaras)", 
+                price: 3400, 
+                category: "Redes y Seguridad", 
+                description: "Instalación física, cableado estructurado básico y puesta a punto de DVR de 4 canales con hasta 4 cámaras analógicas HD. Incluye formateo de disco duro, zonas de detección de movimiento y configuración en celular (P2P). (Equipo no incluido)." 
+            },
+            { 
+                title: "Instalación Sistema CCTV Analógico / TurboHD (5 a 8 Cámaras)", 
+                price: 5800, 
+                category: "Redes y Seguridad", 
+                description: "Instalación completa para comercios u oficinas de hasta 8 cámaras analógicas HD y DVR. Incluye montaje, cableado con transceptores/fuente centralizada, etiquetado de canales y acceso remoto multiusuario en app móvil. (Equipo no incluido)." 
+            },
+            { 
+                title: "Instalación y Configuración Cámaras IP / PoE (Hasta 4 Cámaras)", 
+                price: 4800, 
+                category: "Redes y Seguridad", 
+                description: "Despliegue de red de videovigilancia IP de alta definición (hasta 4 cámaras PoE + NVR). Incluye cableado UTP Cat5e/Cat6, ponchado RJ45, asignación de IPs fijas en red local, configuración de NVR y visualización móvil. (Equipo no incluido)." 
+            },
+            { 
+                title: "Instalación y Configuración Cámaras IP / PoE (5 a 8 Cámaras)", 
+                price: 7900, 
+                category: "Redes y Seguridad", 
+                description: "Proyecto integral de videovigilancia IP para locales medianos, bodegas u hoteles (hasta 8 cámaras + NVR/Switch PoE). Incluye cableado UTP, segmentación de red, analíticas básicas (cruce de línea/intrusión) y acceso remoto. (Equipo no incluido)." 
+            },
+            { 
+                title: "Configuración Remota, Rescate de DVR/NVR y Acceso Móvil", 
+                price: 1200, 
+                category: "Redes y Seguridad", 
+                description: "Servicio técnico para sistemas ya instalados: recuperación de contraseñas, configuración de red/P2P para ver cámaras en celular, revisión de disco duro, cambio de conectores dañados y ajuste de grabación." 
+            },
             // --- Web Development ---
-            { title: "Desarrollo Landing Page (Básico)", price: 3000, category: "Desarrollo Web", description: "Diseño responsivo de 1 sección fluida, formulario de contacto y botón flotante de WhatsApp. Alta velocidad de carga." },
-            { title: "Desarrollo Landing Page (Starter)", price: 6000, category: "Desarrollo Web", description: "Diseño a medida de hasta 3 secciones (Inicio, Servicios, Contacto). SEO on-page y métricas de Google Analytics." },
-            { title: "Desarrollo Landing Page (Corporativo)", price: 8000, category: "Desarrollo Web", description: "Diseño de interfaz exclusivo, animaciones, integración con APIs externas (CRM/Mailchimp) y optimización de conversión." },
-            { title: "Desarrollo de Aplicación Web a Medida", price: 35000, category: "Desarrollo Web", description: "Desarrollo de software personalizado con panel administrativo, roles de usuario, y base de datos relacional." },
-            
-            // --- Digital Menus (Setup Service) ---
+            { title: "Desarrollo Landing Page (Básico)", price: 3800, category: "Desarrollo Web", description: "Diseño responsivo de 1 sección fluida, formulario de contacto y botón flotante de WhatsApp. Alta velocidad de carga." },
+            { title: "Desarrollo Landing Page (Starter)", price: 7200, category: "Desarrollo Web", description: "Diseño a medida de hasta 3 secciones (Inicio, Servicios, Contacto). SEO on-page y métricas de Google Analytics." },
+            { title: "Desarrollo Landing Page (Corporativo)", price: 9800, category: "Desarrollo Web", description: "Diseño de interfaz exclusivo, animaciones, integración con APIs externas (CRM/Mailchimp) y optimización de conversión." },
+            { title: "Sitio Web Corporativo Autoadministrable (Hasta 6 Secciones)", price: 17500, category: "Desarrollo Web", description: "Sitio web completo con panel para editar textos, imágenes, servicios o promociones. Optimización móvil, SEO base y correos corporativos." },
+            { title: "Tienda en Línea / E-Commerce (Catálogo + Carrito)", price: 22500, category: "Desarrollo Web", description: "Tienda virtual con gestión de productos, categorías, carrito de compras, pasarela de pagos o pedidos por WhatsApp y panel de pedidos." },
+            { title: "Desarrollo de Aplicación Web a Medida", price: 42000, category: "Desarrollo Web", description: "Desarrollo de software personalizado con panel administrativo, roles de usuario, y base de datos relacional." },
+
             // --- Digital Menus (Setup Services by Size) ---
-            {
-                title: "Diseño de Menú Digital (Básico - Hasta 40 ítems)", 
-                price: 1500, 
-                category: "Desarrollo Web", 
-                description: "Captura y digitalización para cafeterías, bares o food trucks. Hasta 40 platillos/bebidas. Incluye personalización de colores corporativos y logotipo." 
-            },
-            { 
-                title: "Diseño de Menú Digital (Estándar - Hasta 100 ítems)", 
-                price: 2500, 
-                category: "Desarrollo Web", 
-                description: "Captura y digitalización de menú físico (hasta 100 platillos). Diseño de interfaz web adaptada a la identidad del restaurante, con categorización ordenada (Entradas, Platos Fuertes, etc.)." 
-            },
-            { 
-                title: "Diseño de Menú Digital (Extendido - Hasta 250 ítems)", 
-                price: 4500, 
-                category: "Desarrollo Web", 
-                description: "Digitalización de menú amplio. Hasta 250 platillos. Incluye categorización avanzada, integración de fotografías provistas por el cliente y sección de modificadores (ej. términos de carne, extras)." 
-            },
-            { 
-                title: "Diseño de Menú Digital Bilingüe (Turístico)", 
-                price: 6500, 
-                category: "Desarrollo Web", 
-                description: "Digitalización de menú (hasta 150 platillos) con traducción profesional al Inglés. Interfaz con selector de idioma (Español/Inglés). Altamente recomendado para restaurantes en zonas turísticas." 
-            },
+            { title: "Diseño de Menú Digital (Express - Hasta 20 ítems)", price: 1200, category: "Desarrollo Web", description: "Menú digital ágil para puestos, snacks o barras pequeñas. Hasta 20 productos con diseño limpio, logotipo y enlace/QR." },
+            { title: "Diseño de Menú Digital (Básico - Hasta 40 ítems)", price: 1900, category: "Desarrollo Web", description: "Captura y digitalización para cafeterías, bares o food trucks. Hasta 40 platillos/bebidas. Incluye personalización de colores corporativos y logotipo." },
+            { title: "Diseño de Menú Digital (Estándar - Hasta 100 ítems)", price: 3200, category: "Desarrollo Web", description: "Captura y digitalización de menú físico (hasta 100 platillos). Diseño de interfaz web adaptada a la identidad del restaurante, con categorización ordenada (Entradas, Platos Fuertes, etc.)." },
+            { title: "Diseño de Menú Digital (Extendido - Hasta 250 ítems)", price: 5500, category: "Desarrollo Web", description: "Digitalización de menú amplio. Hasta 250 platillos. Incluye categorización avanzada, integración de fotografías provistas por el cliente y sección de modificadores (ej. términos de carne, extras)." },
+            { title: "Diseño de Menú Digital Bilingüe (Turístico)", price: 7800, category: "Desarrollo Web", description: "Digitalización de menú (hasta 150 platillos) con traducción profesional al Inglés. Interfaz con selector de idioma (Español/Inglés). Altamente recomendado para restaurantes en zonas turísticas." },
 
             // --- Retail & Convenience Stores (Catálogos e Inventarios) ---
-            { 
-                title: "Catálogo Digital de Productos (Básico - Hasta 100 SKUs)", 
-                price: 2000, 
-                category: "Desarrollo Web", 
-                description: "Creación de catálogo digital ideal para boutiques, zapaterías o negocios de especialidad. Incluye alta de fotografías, precios, y enlace directo para concretar pedidos por WhatsApp." 
-            },
-            { 
-                title: "Catálogo Digital de Delivery (Tiendas - Hasta 500 SKUs)", 
-                price: 5500, 
-                category: "Desarrollo Web", 
-                description: "Catálogo en línea estructurado por pasillos o departamentos (Abarrotes, Bebidas, Cuidado Personal). El cliente puede armar un carrito de compras y enviarlo por WhatsApp para servicio a domicilio." 
-            },
-            { 
-                title: "Servicio de Captura de Inventario Inicial (Hasta 1,000 Códigos)", 
-                price: 3500, 
-                category: "Software", 
-                description: "Registro físico, escaneo de códigos de barras y alta manual en la base de datos del Punto de Venta. Entregamos el sistema con tu inventario base listo para que empieces a cobrar inmediatamente." 
-            },
-            { 
-                title: "Servicio de Captura de Inventario Masivo (Hasta 3,000 Códigos)", 
-                price: 8000, 
-                category: "Software", 
-                description: "Levantamiento de inventario a gran escala para mini-supers, ferreterías o refaccionarias. Incluye clasificación por departamentos, captura de costo/precio, y configuración de alertas de stock mínimo." 
-            },
+            { title: "Catálogo Digital de Productos (Básico - Hasta 100 SKUs)", price: 2500, category: "Desarrollo Web", description: "Creación de catálogo digital ideal para boutiques, zapaterías o negocios de especialidad. Incluye alta de fotografías, precios, y enlace directo para concretar pedidos por WhatsApp." },
+            { title: "Catálogo Digital de Delivery (Tiendas - Hasta 500 SKUs)", price: 6800, category: "Desarrollo Web", description: "Catálogo en línea estructurado por pasillos o departamentos (Abarrotes, Bebidas, Cuidado Personal). El cliente puede armar un carrito de compras y enviarlo por WhatsApp para servicio a domicilio." },
+            { title: "Servicio de Captura de Inventario Inicial (Hasta 1,000 Códigos)", price: 4500, category: "Software", description: "Registro físico, escaneo de códigos de barras y alta manual en la base de datos del Punto de Venta. Entregamos el sistema con tu inventario base listo para que empieces a cobrar inmediatamente." },
+            { title: "Servicio de Captura de Inventario Masivo (Hasta 3,000 Códigos)", price: 10500, category: "Software", description: "Levantamiento de inventario a gran escala para mini-supers, ferreterías o refaccionarias. Incluye clasificación por departamentos, captura de costo/precio, y configuración de alertas de stock mínimo." },
+            { title: "Capacitación y Puesta a Punto POS / Inventario", price: 1900, category: "Software", description: "Sesión práctica presencial o remota para capacitación de cajeros y encargados, configuración de impresoras/lectores y buenas prácticas de control de caja." },
 
-            // --- Community Management (Tráfico Orgánico y Marca) ---
-            { 
-                title: "Community Management (Básico)", 
-                price: 2500, 
-                category: "Marketing", 
-                description: "Mantenimiento de presencia orgánica. 2 publicaciones estáticas semanales, diseño de feed y respuesta a mensajes en horario laboral. Ideal para que tu negocio sirva como un excelente escaparate digital." 
-            },
-            { 
-                title: "Community Management (Estándar)", 
-                price: 4000, 
-                category: "Marketing", 
-                description: "Gestión orgánica activa. 3 publicaciones semanales (incluye 1 reel), gestión de historias, moderación de comentarios y creación de calendario de contenidos mensual. Ideal para conectar con tu audiencia." 
-            },
-            { 
-                title: "Community Management (Avanzado)", 
-                price: 6500, 
-                category: "Marketing", 
-                description: "Estrategia agresiva de crecimiento orgánico. 4 publicaciones semanales (incluye 2 reels), historias interactivas, moderación continua y reporte mensual de alcance e interacción." 
-            },
-            { 
-                title: "Community Management Bilingüe (Turístico)", 
-                price: 9500, 
-                category: "Marketing", 
-                description: "Gestión VIP orgánica (Español/Inglés) para sector hospitalidad. Gestión de reputación (TripAdvisor/Google), creación de contenido bilingüe y atención a mensajes 7 días a la semana." 
-            },
+            // --- Community Management (Mensual - Tráfico Orgánico y Marca) ---
+            { title: "Community Management Básico (Mensual)", price: 3200, category: "Marketing", description: "Servicio mensual. Mantenimiento de presencia orgánica con ritmo de 2 publicaciones estáticas por semana (Facebook/Instagram), diseño de feed y atención a mensajes en horario laboral." },
+            { title: "Community Management Estándar (Mensual)", price: 5000, category: "Marketing", description: "Servicio mensual. Gestión orgánica activa con ritmo de 3 publicaciones por semana (incluye 1 reel semanal o según calendario), historias, moderación de comentarios y calendario mensual." },
+            { title: "Community Management Avanzado (Mensual)", price: 7800, category: "Marketing", description: "Servicio mensual. Estrategia de crecimiento orgánico con ritmo de 4 publicaciones por semana (incluye 2 reels semanales o según calendario), historias interactivas, moderación y reporte mensual." },
+            { title: "Community Management Bilingüe Turístico (Mensual)", price: 11500, category: "Marketing", description: "Servicio mensual VIP para hospitalidad (Español/Inglés). Gestión de reputación en TripAdvisor/Google, contenido bilingüe con calendario mensual y respuesta a mensajes los 7 días de la semana." },
 
-            // --- Facebook & Instagram Ads (Tráfico Pagado y Ventas) ---
-            { 
-                title: "Gestión de Facebook Ads (Campaña Básica)", 
-                price: 2500, 
-                category: "Marketing", 
-                description: "Creación y gestión de 1 campaña mensual (ej. Mensajes de WhatsApp o Tráfico). Incluye el diseño de 2 creativos publicitarios (imágenes/video), segmentación de público local y monitoreo. (Pauta no incluida)." 
-            },
-            { 
-                title: "Gestión de Facebook Ads (Generación de Leads)", 
-                price: 4500, 
-                category: "Marketing", 
-                description: "Estrategia para captación de clientes. Gestión de hasta 3 campañas simultáneas. Incluye diseño de 4 creativos para pruebas A/B, segmentación avanzada y optimización de presupuesto. (Pauta no incluida)." 
-            },
-            {
-                title: "Gestión de Facebook Ads (Conversión Pro)", 
-                price: 8000, 
-                category: "Marketing", 
-                description: "Gestión integral de pauta publicitaria. Campañas ilimitadas (Retargeting, Ventas, Leads). Creación de creativos dinámicos, instalación de Pixel Meta, escalado de presupuesto y reporte de ROI. (Pauta no incluida)." 
-            }
+            // --- Community Management (Semanal - Prueba o Temporada Corta) ---
+            { title: "Community Management Básico (Semanal)", price: 1350, category: "Marketing", description: "Servicio por semana (7 días). Incluye 2 publicaciones estáticas diseñadas para Facebook/Instagram, redacción de copy y respuesta básica a mensajes en horario laboral." },
+            { title: "Community Management Estándar (Semanal)", price: 1950, category: "Marketing", description: "Servicio por semana (7 días). Incluye 3 publicaciones (2 diseños estáticos + 1 reel editado), historias de apoyo y moderación de comentarios y mensajes." },
+            { title: "Community Management Avanzado (Semanal)", price: 2900, category: "Marketing", description: "Servicio intensivo por semana (7 días). Incluye 4 publicaciones (2 diseños estáticos + 2 reels), historias diarias, moderación activa y resumen semanal de alcance." },
+            { title: "Community Management Bilingüe Turístico (Semanal)", price: 4200, category: "Marketing", description: "Servicio VIP por semana (Español/Inglés) para temporada alta o promociones especiales. Contenido bilingüe, atención a mensajes los 7 días y respuesta a reseñas en Google/TripAdvisor." },
+
+            // --- Facebook & Instagram Ads (Mensual - Tráfico Pagado y Ventas) ---
+            { title: "Gestión de Facebook Ads Campaña Básica (Mensual)", price: 3200, category: "Marketing", description: "Servicio mensual. Creación y gestión de 1 campaña activa (ej. Mensajes de WhatsApp o Tráfico). Incluye diseño de 2 creativos publicitarios, segmentación local y monitoreo. (Pauta no incluida)." },
+            { title: "Gestión de Facebook Ads Generación de Leads (Mensual)", price: 5500, category: "Marketing", description: "Servicio mensual. Estrategia para captación de clientes con hasta 3 campañas simultáneas. Incluye diseño de 4 creativos para pruebas A/B, segmentación avanzada y optimización. (Pauta no incluida)." },
+            { title: "Gestión de Facebook Ads Conversión Pro (Mensual)", price: 9800, category: "Marketing", description: "Servicio mensual. Gestión integral de pauta publicitaria con campañas ilimitadas (Retargeting, Ventas, Leads), creativos dinámicos, instalación de Pixel Meta y reporte de ROI. (Pauta no incluida)." },
+
+            // --- Facebook & Instagram Ads (Semanal - Campañas Relámpago) ---
+            { title: "Gestión de Facebook Ads Relámpago (Semanal)", price: 1500, category: "Marketing", description: "Gestión de 1 campaña activa por 7 días (ideal para promociones de fin de semana, eventos o temporada). Incluye 2 creativos publicitarios, segmentación local y monitoreo diario. (Pauta no incluida)." },
+            { title: "Gestión de Facebook Ads Impulso / Leads (Semanal)", price: 2400, category: "Marketing", description: "Gestión de hasta 2 campañas simultáneas por 7 días para captación rápida de clientes o mensajes de WhatsApp. Incluye 3 creativos para prueba A/B y reporte de cierre semanal. (Pauta no incluida)." },
+
+            // --- Local Presence & Business Setup ---
+            { title: "Configuración de WhatsApp Business + Catálogo", price: 2000, category: "Marketing", description: "Configuración de perfil empresarial, mensajes automáticos de bienvenida/ausencia, etiquetas de clientes y carga inicial de catálogo de productos o servicios." },
+            { title: "Optimización y Configuración de Google Business Profile", price: 2200, category: "Marketing", description: "Alta, verificación o mejora de ficha en Google Maps/Buscador: categorías, horarios, fotos, descripción optimizada y guía para obtener reseñas locales." }
         ]
     };
 
@@ -233,7 +221,7 @@ defineModule("Router", ["DatabaseService", "$"], function(global, requireModule,
         '#clients': 'ClientsView',
         '#providers': 'ProvidersView',
         '#products': 'ProductsView',
-        '#products/categories': 'ProductCategoriesView',
+        '#products/categories': 'ProductsCategoriesView',
         '#products/inventory': 'InventoryView',
         '#services': 'ServicesView',
         '#services/categories': 'ServiceCategoriesView',

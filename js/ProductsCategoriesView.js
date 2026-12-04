@@ -109,7 +109,7 @@ defineModule("ProductCategoriesController", ["$", "DatabaseService", "CSSCore"],
 }, null);
 
 
-defineModule("ProductCategoriesView", [], function(global, requireModule, requireDynamic, requireLazy, module, exports) {
+defineModule("ProductsCategoriesView", [], function(global, requireModule, requireDynamic, requireLazy, module, exports) {
     'use strict';
 
     var viewHTML = `

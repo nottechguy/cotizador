@@ -34,15 +34,50 @@
                         <a href="#quotations" class="active">Quotation list</a>
                     </div>
                 </div>
-                <a href="#clients">Clients</a>
-                <a href="#providers">Providers</a>
-                <a href="#products">Products</a>
-                <a href="#products/categories">Product Categories</a>
-                <a href="#products/inventory">Inventory</a>
-                <a href="#services">Services</a>
-                <a href="#services/categories">Service Categories</a>
-                <a href="#business">Business Profile</a>
-                <a href="#config">Settings</a>
+                <a href="#clients" class="nav-item">
+                    <span class="nav-item__icon nav-item__icon--leading">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#000000"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V18c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-1.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05.02.01.03.03.04.04 1.14.83 1.93 1.94 1.93 3.41V18c0 .35-.07.69-.18 1H22c.55 0 1-.45 1-1v-1.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    </span>
+                    <span class="nav-item__text">Clients</span>
+                </a>
+                <div class="nav-group">
+                    <div class="nav-item has-submenu" data-jsclick="@toggleNavMenu">
+                        <span class="nav-item__icon nav-item__icon--leading">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M11,19.43V12.58L5,9.1v6.85l6,3.48Zm2,0l6-3.48V9.1l-6,3.47v6.85Zm-2,2.3L4,17.7q-0.47-0.27-0.74-0.72Q3,16.52 3,15.98V8.02q0-0.55 0.26-1T4,6.3l7-4.03Q11.48,2 12,2q0.53,0 1,0.27L20,6.3q0.48,0.27 0.74,0.72t0.26,1v7.95q0,0.55-0.26,1T20,17.7l-7,4.03Q12.53,22 12,22t-1-0.27Zm5-13.2l1.93-1.1L12,4L10.05,5.13L16,8.52Zm-4,2.33l1.95-1.13L8.03,6.3L6.08,7.43L12,10.85Z"/></svg>
+                        </span>
+                        <span class="nav-item__text">Products</span>
+                        <span class="nav-item__icon nav-item__icon--trailing chevron"></span>
+                    </div>
+                    <div class="submenu">
+                        <a href="#products" class="active">List</a>
+                        <a href="#products/categories" class="active">Categories</a>
+                    </div>
+                </div>
+                <div class="nav-group">
+                    <div class="nav-item has-submenu" data-jsclick="@toggleNavMenu">
+                        <span class="nav-item__icon nav-item__icon--leading">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M8.8,10.95l2.15-2.18L9.55,7.35l-0.4,0.4Q8.88,8.02 8.46,8.04T7.75,7.75T7.45,7.04q0-0.41 0.3-0.71L8.13,5.95L7,4.82L4.83,7L8.8,10.95ZM17,19.18L19.18,17l-1.13-1.13l-0.4,0.38q-0.3,0.3-0.7,0.3t-0.7-0.3t-0.3-0.7t0.3-0.7l0.38-0.4l-1.42-1.4L13.05,15.2L17,19.18ZM17.6,5l1.43,1.43L17.6,5ZM4,21q-0.42,0-0.71-0.29Q3,20.43 3,20V17.18q0-0.2 0.08-0.39T3.3,16.45l4.07-4.07L3.05,8.05Q2.63,7.63 2.63,7T3.05,5.95l2.9-2.9Q6.38,2.63 7,2.64T8.05,3.07L12.4,7.4l3.78-3.8q0.3-0.3 0.68-0.45T17.63,3q0.4,0 0.78,0.15T19.08,3.6L20.4,4.95q0.3,0.3 0.45,0.68T21,6.4T20.85,7.16T20.4,7.82l-3.78,3.8l4.33,4.32q0.42,0.43 0.42,1.05t-0.42,1.05l-2.9,2.9Q17.63,21.38 17,21.38t-1.05-0.43l-4.33-4.32L7.55,20.7Q7.4,20.85 7.21,20.93T6.83,21H4Zm1-2H6.4l9.8-9.78L14.78,7.8L5,17.6V19ZM15.5,8.52L14.78,7.8L16.2,9.23l-0.7-0.7Z"/></svg>
+                        </span>
+                        <span class="nav-item__text">Services</span>
+                        <span class="nav-item__icon nav-item__icon--trailing chevron"></span>
+                    </div>
+                    <div class="submenu">
+                        <a href="#services" class="active">List</a>
+                        <a href="#services/categories" class="active">Service Categories</a>
+                    </div>
+                </div>
+                <a href="#business" class="nav-item">
+                    <span class="nav-item__icon nav-item__icon--leading">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M5.85,17.1q1.27-0.98 2.85-1.54T12,15t3.3,0.56t2.85,1.54q0.88-1.03 1.36-2.33T20,12q0-3.33-2.34-5.66T12,4Q8.68,4 6.34,6.34T4,12q0,1.47 0.49,2.78q0.49,1.3 1.36,2.33Zm3.66-5.11Q8.5,10.98 8.5,9.5q0-1.48 1.01-2.49T12,6t2.49,1.01T15.5,9.5t-1.01,2.49T12,13q-1.47,0-2.49-1.01ZM12,22q-2.07,0-3.9-0.79q-1.82-0.79-3.17-2.14Q3.58,17.73 2.79,15.9T2,12Q2,9.92 2.79,8.1Q3.58,6.27 4.93,4.93Q6.28,3.57 8.1,2.79Q9.93,2 12,2t3.9,0.79t3.17,2.14q1.35,1.35 2.14,3.17Q22,9.92 22,12t-0.79,3.9t-2.14,3.17q-1.35,1.35-3.17,2.14T12,22Zm2.5-2.39q1.18-0.39 2.15-1.11q-0.98-0.73-2.15-1.11T12,17T9.5,17.39Q8.33,17.77 7.35,18.5q0.98,0.73 2.15,1.11T12,20t2.5-0.39Zm-1.42-9.04Q13.5,10.15 13.5,9.5T13.08,8.42T12,8T10.93,8.42T10.5,9.5t0.43,1.07T12,11t1.08-0.43ZM12,9.5Zm0,9Z"/></svg>
+                    </span>
+                    <span class="nav-item__text">Business Profile</span>
+                </a>
+                <a href="#config" class="nav-item">
+                    <span class="nav-item__icon nav-item__icon--leading">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M10.83,22q-0.68,0-1.16-0.45t-0.59-1.1L8.85,18.8q-0.32-0.13-0.61-0.3T7.68,18.13L6.13,18.77Q5.5,19.05 4.88,18.83T3.9,18.02L2.73,15.98q-0.35-0.57-0.2-1.22T3.2,13.68l1.33-1Q4.5,12.5 4.5,12.34q0-0.16 0-0.34t0-0.34t0.03-0.34l-1.33-1Q2.68,9.9 2.53,9.25t0.2-1.23L3.9,5.97Q4.25,5.4 4.88,5.18T6.13,5.22L7.68,5.88Q7.95,5.68 8.25,5.5t0.6-0.3L9.08,3.55q0.1-0.65 0.59-1.1T10.83,2h2.35q0.68,0 1.16,0.45t0.59,1.1L15.15,5.2q0.33,0.13 0.61,0.3t0.56,0.38l1.55-0.65q0.63-0.27 1.25-0.05t0.98,0.8l1.18,2.05q0.35,0.58 0.2,1.23T20.8,10.33l-1.32,1q0.02,0.18 0.02,0.34t0,0.34t0,0.34t-0.05,0.34l1.32,1q0.52,0.43 0.68,1.08t-0.2,1.22l-1.2,2.05q-0.35,0.58-0.98,0.8t-1.25-0.05l-1.5-0.65q-0.27,0.2-0.57,0.38t-0.6,0.3l-0.22,1.65q-0.1,0.65-0.59,1.1T13.18,22H10.83ZM11,20h1.98l0.35-2.65q0.78-0.2 1.44-0.59t1.21-0.94l2.47,1.03l0.98-1.7l-2.15-1.63q0.13-0.35 0.17-0.74T17.5,12t-0.05-0.79q-0.05-0.39-0.17-0.74l2.15-1.63l-0.98-1.7L15.98,8.2q-0.55-0.57-1.21-0.96T13.33,6.65L13,4H11.03L10.68,6.65Q9.9,6.85 9.24,7.24T8.03,8.17L5.55,7.15L4.58,8.85l2.15,1.6Q6.6,10.83 6.55,11.2T6.5,12q0,0.4 0.05,0.77t0.17,0.75L4.58,15.15l0.98,1.7L8.03,15.8q0.55,0.58 1.21,0.96t1.44,0.59L11,20Zm1.05-4.5q1.45,0 2.47-1.03T15.55,12T14.53,9.52T12.05,8.5q-1.47,0-2.49,1.02T8.55,12t1.01,2.47t2.49,1.03ZM12,12Z"/></svg>
+                    </span>
+                    <span class="nav-item__text">Settings</span>
+                </a>
             </nav>
         </aside>
 
@@ -149,7 +184,7 @@
     </script>
 
     <script>
-        if ('serviceWorker' in navigator) {
+        /*if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 // Notice the dot here: './sw.js'
                 navigator.serviceWorker.register('./sw.js')
@@ -160,7 +195,7 @@
                         console.error('[Service Worker] Registration failed:', error);
                     });
             });
-        }
+        }*/
     </script>
 </body>
 </html>

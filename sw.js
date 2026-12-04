@@ -55,6 +55,7 @@ self.addEventListener('activate', (event) => {
 });
 
 // 3. Fetch Event - Cache-First Strategy
+// 3. Fetch Event - Cache-First Strategy with Graceful JS Fallbacks
 self.addEventListener('fetch', (event) => {
     // Only intercept GET requests
     if (event.request.method !== 'GET') return;
@@ -68,8 +69,15 @@ self.addEventListener('fetch', (event) => {
 
             // Otherwise, fetch from the network
             return fetch(event.request).then((networkResponse) => {
-                // Optionally cache new successful requests dynamically
-                // (Good if you load external fonts or images)
+                // If the file is a 404 (Pending development) and it's a JS file
+                if (networkResponse.status === 404 && event.request.url.endsWith('.js')) {
+                    console.warn('[Service Worker] Providing fallback for missing file:', event.request.url);
+                    return new Response("console.warn('Module pending development or missing: " + event.request.url + "');", {
+                        headers: { 'Content-Type': 'application/javascript' }
+                    });
+                }
+
+                // Normal caching for successful requests
                 if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
                     const responseToCache = networkResponse.clone();
                     caches.open(CACHE_NAME).then((cache) => {
@@ -77,9 +85,19 @@ self.addEventListener('fetch', (event) => {
                     });
                 }
                 return networkResponse;
+
             }).catch(() => {
-                // If both cache and network fail, you can serve a fallback offline page here
-                console.log('[Service Worker] Fetch failed, and no cache found.');
+                // THE OFFLINE CATCH-ALL
+                // If network fails (offline) and they requested a JS file, send a dummy script
+                if (event.request.url.endsWith('.js')) {
+                    console.log('[Service Worker] Offline fallback for JS:', event.request.url);
+                    return new Response("console.warn('App is offline. Could not load module: " + event.request.url + "');", {
+                        headers: { 'Content-Type': 'application/javascript' }
+                    });
+                }
+                
+                console.log('[Service Worker] Fetch failed, and no cache found for:', event.request.url);
+                // (Optional) You could return a custom offline HTML page here if event.request.mode === 'navigate'
             });
         })
     );
