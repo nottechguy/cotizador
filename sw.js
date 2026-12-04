@@ -1,11 +1,11 @@
-const CACHE_NAME = 'quotation-pwa-v1';
+const CACHE_NAME = 'quotation-pwa-v2';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
     './css/styles.css',
     './js/base.js',
     './js/app.js',
-    './js/jspdf.js',
+    './js/jspdf.js', // Make sure this exact filename exists in /js/
     './js/BusinessView.js',
     './js/ClientsView.js',
     './js/ProductsCategoriesView.js',
@@ -20,15 +20,12 @@ self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME).then(async (cache) => {
             console.log('[Service Worker] Caching App Shell...');
-            
-            // Loop through each file and cache it individually
-            for (let asset of ASSETS_TO_CACHE) {
+            for (const asset of ASSETS_TO_CACHE) {
                 try {
                     await cache.add(asset);
-                    console.log('[Service Worker] Successfully cached:', asset);
+                    console.log('[Service Worker] Cached:', asset);
                 } catch (err) {
-                    // If one file fails (like a missing manifest.json), it won't crash the rest!
-                    console.error('[Service Worker] Failed to cache:', asset, err);
+                    console.warn('[Service Worker] Failed to cache:', asset, err);
                 }
             }
         })
@@ -36,7 +33,7 @@ self.addEventListener('install', (event) => {
     self.skipWaiting();
 });
 
-// 2. Activate Event - Cleans up old caches when you update the version number
+// 2. Activate Event - Cleans up old caches
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((cacheNames) => {
@@ -50,54 +47,56 @@ self.addEventListener('activate', (event) => {
             );
         })
     );
-    // Claim control of all open clients immediately
     self.clients.claim();
 });
 
-// 3. Fetch Event - Cache-First Strategy
-// 3. Fetch Event - Cache-First Strategy with Graceful JS Fallbacks
+// 3. Fetch Event - Cache-First with Safe Fallbacks
 self.addEventListener('fetch', (event) => {
-    // Only intercept GET requests
     if (event.request.method !== 'GET') return;
 
     event.respondWith(
-        caches.match(event.request).then((cachedResponse) => {
-            // Return the cached asset if found
+        caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
             if (cachedResponse) {
                 return cachedResponse;
             }
 
-            // Otherwise, fetch from the network
             return fetch(event.request).then((networkResponse) => {
-                // If the file is a 404 (Pending development) and it's a JS file
                 if (networkResponse.status === 404 && event.request.url.endsWith('.js')) {
-                    console.warn('[Service Worker] Providing fallback for missing file:', event.request.url);
-                    return new Response("console.warn('Module pending development or missing: " + event.request.url + "');", {
-                        headers: { 'Content-Type': 'application/javascript' }
-                    });
+                    console.warn('[Service Worker] 404 JS fallback:', event.request.url);
+                    return new Response(
+                        "console.warn('Missing JS module: " + event.request.url + "');",
+                        { status: 200, headers: { 'Content-Type': 'application/javascript' } }
+                    );
                 }
 
-                // Normal caching for successful requests
                 if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
                     const responseToCache = networkResponse.clone();
                     caches.open(CACHE_NAME).then((cache) => {
                         cache.put(event.request, responseToCache);
                     });
                 }
-                return networkResponse;
 
-            }).catch(() => {
-                // THE OFFLINE CATCH-ALL
-                // If network fails (offline) and they requested a JS file, send a dummy script
-                if (event.request.url.endsWith('.js')) {
-                    console.log('[Service Worker] Offline fallback for JS:', event.request.url);
-                    return new Response("console.warn('App is offline. Could not load module: " + event.request.url + "');", {
-                        headers: { 'Content-Type': 'application/javascript' }
-                    });
+                return networkResponse;
+            }).catch(async () => {
+                // Always return a valid Response when offline so respondWith() never rejects
+                if (event.request.mode === 'navigate') {
+                    const fallbackHtml = await caches.match('./index.html', { ignoreSearch: true });
+                    if (fallbackHtml) return fallbackHtml;
                 }
-                
-                console.log('[Service Worker] Fetch failed, and no cache found for:', event.request.url);
-                // (Optional) You could return a custom offline HTML page here if event.request.mode === 'navigate'
+
+                if (event.request.url.endsWith('.js')) {
+                    console.warn('[Service Worker] Offline JS fallback:', event.request.url);
+                    return new Response(
+                        "console.warn('Offline module unavailable: " + event.request.url + "');",
+                        { status: 200, headers: { 'Content-Type': 'application/javascript' } }
+                    );
+                }
+
+                console.warn('[Service Worker] Offline resource unavailable:', event.request.url);
+                return new Response('', {
+                    status: 503,
+                    statusText: 'Service Unavailable (Offline)'
+                });
             });
         })
     );
